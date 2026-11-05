@@ -1,0 +1,105 @@
+---
+title: "Practical 1 Part 3"
+author: "Euan Richardson"
+format: html
+---
+```{r}
+library(gt)
+library(tidyverse)
+```
+
+```{r}
+sqrt(9)
+```
+```{r}
+round(3.14159)
+```
+```{r}
+round(3.14159, digits =2)
+```
+```{r}
+seq(2,62,3)
+seq(from=0,by=9,to=81)
+```
+```{r}
+print(rep(5,7))
+print(rep(x=5,times=7))
+```
+```{r}
+x <- 10
+y <- "Hadestown"
+z <- FALSE
+print(x)
+print(y)
+print(z)
+print(class(x))
+print(class(y))
+print(class(z))
+```
+```{r}
+cell_id_1 <- "CX1"
+cell_id_2 <- "CX2"
+cell1_treated <- TRUE
+cell2_treated <- FALSE
+live_cells_before_1 <- 5415
+live_cells_before_2 <- 8123
+live_cells_after_1 <- 1432
+live_cells_after_2 <- 7543
+cell_id <- c(cell_id_1, cell_id_2)
+treated <- c(cell1_treated, cell2_treated)
+n_before <- c(live_cells_before_1,live_cells_before_2)
+n_after <- c(live_cells_after_1,live_cells_after_2)
+```
+```{r}
+nice_food <- c("pizza","cheese","ice cream")
+print(nice_food[1])
+print(nice_food[2])
+print(nice_food[3])
+```
+```{r}
+all_my_pets <- c("dog", "horse", "guinea pig", "chicken", "cat")
+all_my_pets[4] <- "mouse"
+print(all_my_pets[4])
+```
+```{r}
+my_data_frame <- tibble::tibble(
+  fruit = c("apple", "pear", "banana"),
+  length = c(22, 30, 55),
+  weight = c(150, 165, 170)
+)
+
+
+print(my_data_frame)
+```
+```{r}
+fruits <- c("apple", "pear", "banana")
+lengths <- c(22, 30, 55)
+weights <- c(150, 165, 170)
+
+my_data_frame <- tibble::tibble(
+  fruit = fruits,
+  length = lengths,
+  weight = weights
+)
+
+
+gt(my_data_frame)
+```
+```{r}
+cell_data <- tibble(
+  cell_id = cell_id,
+  treated = treated,
+  number_of_cells_before = n_before,
+  number_of_cells_after = n_after
+)
+
+gt(cell_data)
+```
+```{r}
+weather <- read_csv("data/weather_data.csv")
+gt(weather)
+```
+```{r}
+ggplot(weather)
+```
+
