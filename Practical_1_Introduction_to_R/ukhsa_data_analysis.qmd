@@ -1,0 +1,34 @@
+---
+title: "ukhsa_data_analysis.qmd"
+author: "Euan Richardson"
+format: html
+---
+```{r}
+library(tidyverse)
+library(gt)
+HIV <- read_csv("data/ukhsa-chart-download.csv")
+```
+```{r}
+weather <- read_csv("data/weather_data.csv")
+ggplot(weather, aes(
+  x = observation_time,
+  y = temperature_c
+)) +
+  geom_line(colour = "maroon") +
+  xlab("Date") +
+  ylab("Temperature (C)") +
+  ggtitle('Temperature by date')
+```
+```{r}
+HIV <- read_csv("data/ukhsa-chart-download.csv")
+ggplot(HIV, aes(
+  x = date,
+  y = metric_value
+)) +
+  geom_line(colour = "orange") +
+  xlab("Date") +
+  ylab("Number of new diagnoses") +
+  ggtitle("New HIV diagnoses")
+
+```
+

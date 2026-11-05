@@ -1,0 +1,29 @@
+---
+title: "worked_example"
+author: "Euan Richardson"
+source: HTML
+---
+```{r}
+library(gt)
+library(tidyverse)
+```
+```{r}
+breeding_locations <- read_csv("data/breeding_site_locations.csv")
+```
+```{r}
+colnames(breeding_locations)
+glimpse(breeding_locations)
+nrow(breeding_locations)
+dim(breeding_locations)
+```
+```{r}
+migratory_data <- read_csv("data/migratory_connectivity_dataset.csv")
+```
+```{r}
+bird_breeding_chosen <- breeding_locations |> select(Site,Longitude,Latitude) |> distinct() |> rename(Breeding_longitude = Longitude, Breeding_latitude = Latitude)
+gt(bird_breeding_chosen)
+
+migratory_selected <- migratory_data |> select(Site, winterLongitude, winterLatitude, pslon, pslat, iblon, iblat, awestlon, awestlat) |> distinct() |> rename(Winter_Longitude = winterLongitude, Winter_Latitude = winterLatitude, Stopover_Latitude = pslat, Stopover_Longitude = pslat, Iberian_Longitude = iblon, Iberian_Latitude = iblat, Westmost_Longitude = awestlon, Westmost_Latitude = awestlat)
+gt(migratory_selected)
+```
+
