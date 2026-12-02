@@ -16,3 +16,20 @@ print(y<15)
 print(y>20)
 print(y<=12)
 ```
+```{r}
+breeding_locations <- read_csv("data/breeding_site_locations.csv")
+migratory_data <- read_csv("data/migratory_connectivity_dataset.csv")
+bird_breeding_chosen <- breeding_locations |> select(Site,Longitude,Latitude) |> distinct() |> rename(Breeding_longitude = Longitude, Breeding_latitude = Latitude)
+gt(bird_breeding_chosen)
+
+migratory_selected <- migratory_data |> select(Site, winterLongitude, winterLatitude, pslon, pslat, iblon, iblat, awestlon, awestlat) |> distinct() |> rename(Winter_Longitude = winterLongitude, Winter_Latitude = winterLatitude, Stopover_Latitude = pslat, Stopover_Longitude = pslon, Iberian_Longitude = iblon, Iberian_Latitude = iblat, Westmost_Longitude = awestlon, Westmost_Latitude = awestlat)
+gt(head(migratory_selected))
+bird_breeding_dartmoor <- bird_breeding_chosen |> filter(Site == "Dartmoor") 
+gt(bird_breeding_dartmoor)
+bird_breeding_not_dartmoor <- bird_breeding_chosen |> filter(Site != "Dartmoor") 
+gt(bird_breeding_not_dartmoor)
+breed_long_great10 <- bird_breeding_chosen |> filter(Breeding_longitude >10)
+gt(breed_long_great10)
+```
+
+
