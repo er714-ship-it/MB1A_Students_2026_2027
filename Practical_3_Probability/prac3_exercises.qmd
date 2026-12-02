@@ -1,0 +1,52 @@
+---
+title: "prac3_exercises"
+author: "Euan Richardson"
+source: HTML
+---
+```{r}
+library(gt)
+library(tidyverse)
+```
+```{r}
+set.seed(42)
+for(i in 1:20) {
+  # take cube of  i
+  i3 <- i^3
+  print(i3)
+}
+for(i in 1:5) {
+  print(paste(sample(letters, 5, replace = TRUE), collapse=""))}
+```
+```{r}
+library(cowsay)
+species <- c("frog", "stegosaurus", "squirrel", "ghost")
+
+for (spp in species) {
+  say(paste("I am a", spp), by = spp)
+}
+```
+```{r}
+species <- c("monkey", "shark", "turkey", "snowman")
+
+for (spp in species) {
+  has_s <- startsWith(spp, "s")
+  say(paste("Do I start with an s?", has_s), by = spp)
+}
+```
+```{r}
+breakfast <- c("eggs", "bacon", "sausages", "toast")
+nums <- seq_len(5)
+break_table <- tibble()
+for(i in 1:10) {
+  item <- sample(breakfast, size = 1)
+  num <- sample(nums, size = 1)
+  row <- tibble(
+    item = item,
+    count = num
+  )
+  break_table <- bind_rows(break_table, row)
+}
+gt(break_table)
+
+```
+

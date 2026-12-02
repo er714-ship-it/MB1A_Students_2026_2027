@@ -1,0 +1,10 @@
+---
+title: "distributions"
+author: "Euan Richardson"
+source: HTML
+---
+```{r}
+library(gt)
+library(tidyverse)
+```
+
