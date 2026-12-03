@@ -49,4 +49,11 @@ for(i in 1:10) {
 gt(break_table)
 
 ```
+```{r}
+count_flowers <- rbinom(n = 1000, size = 200, prob = .6)
+flower_table <- tibble("Number of Pollinated Flowers" = count_flowers)
+gt(flower_table)
+sol <- (1000 - sum(count_flowers <= 124))/1000
+print(sol)
+```
 

@@ -7,4 +7,52 @@ source: HTML
 library(gt)
 library(tidyverse)
 ```
+```{r}
+set.seed(42)
+dcounts <- read_csv("data/drosophila_counts.csv")
+gt(dcounts)
+dros_summary <- summarise(dcounts, total_nm = sum(Novel_Mutation_Count), max_nm = max(Novel_Mutation_Count), mean_nm = mean(Novel_Mutation_Count), variance_nm = var(Novel_Mutation_Count))
+gt(dros_summary)
+ggplot(dcounts, aes(x = Novel_Mutation_Count)) + geom_bar() + xlab("Number of novel mutations") + ylab("Population count") + ggtitle("Number of populations with each novel mutation count") 
+sample_mean <- dros_summary |>
+  pull(mean_nm)
+sample_variance <- dros_summary |>
+  pull(variance_nm)
+
+sample_diff <- abs(sample_mean - sample_variance)
+print(sample_diff)
+
+mean_sim <- c()
+var_sim <- c()
+  
+  for (i in 1:1000) { 
+simulated_counts <- rpois(
+  n = 17,
+  lambda = sample_mean
+)
+cur_mean_sim <- mean(simulated_counts)
+cur_var_sim <- var(simulated_counts)
+
+mean_sim <- c(mean_sim, cur_mean_sim)
+var_sim <- c(var_sim, cur_var_sim)
+  }
+
+df_sim <- tibble(mean = mean_sim,
+                 var = var_sim,
+                 diff = abs(mean_sim - var_sim))
+gt(df_sim)
+
+ggplot(df_sim, aes(x = diff)) + geom_histogram(bins=50)
+
+p <- 0
+sum(df_sim$diff > 2.01)
+
+Sample <- df_sim$diff > 2.01
+
+for (spp in Sample) {
+  if (spp == TRUE) {
+    p <- p + 1
+  }
+}
+```
 

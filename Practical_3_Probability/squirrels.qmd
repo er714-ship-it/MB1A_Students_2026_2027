@@ -4,7 +4,40 @@ author: "Euan Richardson"
 source: HTML
 ---
 ```{r}
-library(gt)
 library(tidyverse)
+library(gt)
+library(cowsay)
+set.seed(42)
+```
+```{r}
+i <- 0
+sample_1 <- sample(c("success","fail"),
+       size = 150,
+       replace = TRUE,
+       prob = c(0.3,0.7)) 
+  for (spp in sample_1) {
+ if(startsWith(spp, "success")){i<- i+1}}
+say(paste("I was successful", i, "times!"), by = "squirrel")
+
+  
+
+                                    
+```
+```{r}
+combined_successes <- c()
+for (i in seq_len(1000)) {
+  is_success <- sample(c("SUCCESS", "FAILURE"),
+    size = 150,
+    replace = TRUE,
+    prob = c(0.3, 0.7)
+  )
+  n_successes <- sum(is_success == "SUCCESS")
+  combined_successes <- c(combined_successes, n_successes)
+}
+print(combined_successes)
+df_squirrels <- tibble("N_Successful_Heists" = combined_successes)
+gt(head(df_squirrels))
+ggplot(df_squirrels, aes(x = combined_successes),
+         ) + geom_bar() + ggtitle("Number of Successful Heists per Squirrel") + xlab("Number of Successful Heists") + ylab("Number of Squirrels")
 ```
 
